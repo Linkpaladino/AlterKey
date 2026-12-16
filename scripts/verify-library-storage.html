@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AlterKey — IndexedDB verification</title>
+<pre id="result" role="status">Running native IndexedDB checks...</pre>
+<script type="module">
+  import { verifyLibraryStorage } from "./verify-library-storage.mjs";
+  const result = document.querySelector("#result");
+  try {
+    result.textContent = await verifyLibraryStorage();
+    result.dataset.status = "passed";
+  } catch (error) {
+    result.textContent = `FAILED: ${error.stack || error}`;
+    result.dataset.status = "failed";
+  }
+</script>
+</html>

@@ -5,6 +5,12 @@ import { isGM } from "../../../shared/permissions";
 import { initializeTheme } from "../../../shared/theme";
 import { getSettings, updateSetting } from "../settings.repository";
 
+import { openLibraryPanel } from "../../library/library.panel.js";
+
+import { openShadowEditor } from "../../shadows/shadows.settings.js";
+
+import { observeSettingsHeight } from "./settings.size.js";
+
 import "./settings.css";
 
 const app = document.querySelector("#app");
@@ -92,6 +98,23 @@ function renderSettings(settings, canManage) {
         canManage,
       )}
 
+      ${renderToggle(
+        "shadowsEnabled",
+        "settings.shadows",
+        "settings.shadowsDescription",
+        settings.shadowsEnabled,
+        canManage,
+      )}
+      ${renderToggle(
+        "libraryEnabled",
+        "settings.library",
+        "settings.libraryDescription",
+        settings.libraryEnabled,
+        canManage,
+      )}
+
+      ${canManage && settings.shadowsEnabled ? `<button class="shadow-settings-button" id="sceneShadows">${t("shadows.sceneButton")}</button>` : ""}
+      ${canManage && settings.libraryEnabled ? `<button class="shadow-settings-button" id="tokenLibrary">${t("library.title")}</button>` : ""}
       ${canManage ? "" : `<div class="player-message">${t("settings.gmOnly")}</div>`}
     </div>
   `;
@@ -106,6 +129,7 @@ async function saveToggle(input) {
 
   try {
     await updateSetting(key, value);
+    await render();
   } catch (error) {
     console.error("Error saving setting:", error);
     input.checked = !value;
@@ -136,6 +160,20 @@ function registerSettingEvents(canManage) {
     return;
   }
 
+  document.querySelector("#sceneShadows")?.addEventListener("click", async () => {
+    try { await openShadowEditor(); }
+    catch (error) {
+      console.warn("[AlterKey Shadows] Open editor", error);
+      await OBR.notification.show(t("shadows.openError"), "ERROR");
+    }
+  });
+  document.querySelector("#tokenLibrary")?.addEventListener("click", async () => {
+    try { await openLibraryPanel(); }
+    catch (error) {
+      console.warn("[AlterKey Library] Open panel", error);
+      await OBR.notification.show(t("library.storageError"), "ERROR");
+    }
+  });
   document.querySelectorAll("[data-setting]").forEach((input) => {
     input.addEventListener("change", () => saveToggle(input));
   });
@@ -155,7 +193,11 @@ async function render() {
 
 OBR.onReady(async () => {
   await initializeTheme();
+  try {
+    await OBR.action.setWidth(360);
+  } catch (error) { console.warn("[AlterKey] Resize settings", error); }
   await render();
+  observeSettingsHeight(app);
 
   OBR.room.onMetadataChange(render);
 

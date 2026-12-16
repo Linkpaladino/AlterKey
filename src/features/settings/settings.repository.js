@@ -9,6 +9,8 @@ const SETTING_KEYS = new Set([
   "variantsEnabled",
   "clipboardEnabled",
   "baseVariantReorderingEnabled",
+  "shadowsEnabled",
+  "libraryEnabled",
   "language",
 ]);
 
@@ -17,6 +19,8 @@ const DEFAULT_SETTINGS = {
   variantsEnabled: true,
   clipboardEnabled: true,
   baseVariantReorderingEnabled: false,
+  shadowsEnabled: true,
+  libraryEnabled: true,
   language: "en",
 };
 
@@ -38,15 +42,22 @@ function normalizeSettings(settings = {}) {
       typeof settings.baseVariantReorderingEnabled === "boolean"
         ? settings.baseVariantReorderingEnabled
         : DEFAULT_SETTINGS.baseVariantReorderingEnabled,
+    shadowsEnabled: typeof settings.shadowsEnabled === "boolean"
+      ? settings.shadowsEnabled : DEFAULT_SETTINGS.shadowsEnabled,
+    libraryEnabled: typeof settings.libraryEnabled === "boolean"
+      ? settings.libraryEnabled : DEFAULT_SETTINGS.libraryEnabled,
     language: SUPPORTED_LANGUAGES.has(settings.language)
       ? settings.language
       : DEFAULT_SETTINGS.language,
   };
 }
 
-export async function getSettings() {
-  const metadata = await OBR.room.getMetadata();
+export function readSettings(metadata) {
   return normalizeSettings(metadata?.[SETTINGS_METADATA_KEY]);
+}
+
+export async function getSettings() {
+  return readSettings(await OBR.room.getMetadata());
 }
 
 async function saveSettings(settings) {
@@ -59,7 +70,9 @@ async function saveSettings(settings) {
   });
 }
 
-export async function updateSetting(key, value) {
+let pendingUpdate = Promise.resolve();
+
+async function applySetting(key, value) {
   if (!SETTING_KEYS.has(key)) {
     throw new Error(`Unknown AlterKey setting: ${key}`);
   }
@@ -69,4 +82,10 @@ export async function updateSetting(key, value) {
 
   await saveSettings(nextSettings);
   return nextSettings;
+}
+
+export function updateSetting(key, value) {
+  const result = pendingUpdate.then(() => applySetting(key, value));
+  pendingUpdate = result.catch(() => {});
+  return result;
 }

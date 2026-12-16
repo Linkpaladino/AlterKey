@@ -1,4 +1,4 @@
-import { ACTIVE_VARIANT_METADATA_KEY } from "../../config/constants";
+import { ACTIVE_VARIANT_METADATA_KEY } from "../../config/constants.js";
 
 function cloneImage(image) {
   return {
@@ -55,25 +55,15 @@ export function createVariant(image, grid, name = "Variant", scale = { x: 1, y: 
 
 export function normalizeVariantScales(variants, fallbackScale) {
   const scale = getScaleMagnitude(fallbackScale);
-  let changed = false;
-
-  const normalizedVariants = variants.map((variant) => {
-    const variantScale = variant?.scale
-      ? getScaleMagnitude(variant.scale)
-      : scale;
-
-    if (vectorsMatch(variant?.scale, variantScale)) {
-      return variant;
-    }
-
-    changed = true;
-    return {
-      ...variant,
-      scale: { ...variantScale },
-    };
-  });
-
-  return { variants: normalizedVariants, changed };
+  let normalizedVariants = variants;
+  for (let i = 0; i < variants.length; i++) {
+    const variant = variants[i];
+    const variantScale = variant?.scale ? getScaleMagnitude(variant.scale) : scale;
+    if (vectorsMatch(variant?.scale, variantScale)) continue;
+    if (normalizedVariants === variants) normalizedVariants = variants.slice();
+    normalizedVariants[i] = { ...variant, scale: { ...variantScale } };
+  }
+  return { variants: normalizedVariants, changed: normalizedVariants !== variants };
 }
 
 export function updateVariantFromItem(variant, item) {

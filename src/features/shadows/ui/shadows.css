@@ -1,0 +1,34 @@
+:root {
+  --ak-primary: #397fd1;
+  --ak-primary-contrast: #fff;
+  --ak-background: #25252d;
+  --ak-surface: #33333d;
+  --ak-text: #fff;
+  --ak-text-secondary: rgba(255, 255, 255, .65);
+  --ak-text-disabled: rgba(255, 255, 255, .35);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--ak-text); background: transparent; font: 13px Arial, sans-serif; }
+body { overflow-y: auto; }
+#app { padding: 14px 16px; }
+h1 { font-size: 21px; margin: 0 0 4px; }
+header p { margin: 0 0 13px; color: var(--ak-text-secondary); }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+fieldset:disabled { opacity: .52; }
+.mode { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-weight: 600; }
+select, button { color: var(--ak-text); background: var(--ak-surface); border: 1px solid var(--ak-text-disabled); border-radius: 6px; padding: 7px 10px; font: inherit; cursor: pointer; }
+select:focus, button:focus-visible, button:hover:not(:disabled) { border-color: var(--ak-primary); }
+.shadow-range { display: block; margin-bottom: 8px; }
+.shadow-range span { display: flex; justify-content: space-between; font-weight: 600; }
+output { color: var(--ak-text-secondary); font-weight: 400; font-variant-numeric: tabular-nums; }
+input[type="range"] { display: block; width: 100%; margin: 5px 0 0; accent-color: var(--ak-primary); cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--ak-primary); }
+.contact { display: flex; align-items: center; gap: 5px; margin-top: 10px; }
+.hint { color: var(--ak-text-secondary); font-size: 12px; line-height: 1.35; margin: 10px 0; }
+#shadow-status:empty { display: none; }
+#shadow-status { color: var(--ak-text-secondary); }
+footer { border-top: 1px solid var(--ak-text-disabled); display: flex; flex-direction: column; gap: 7px; padding-top: 10px; }
+.actions { display: flex; gap: 8px; }
+.actions button { flex: 1; }
+.primary { color: var(--ak-primary-contrast); background: var(--ak-primary); border-color: var(--ak-primary); font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }

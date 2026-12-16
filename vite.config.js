@@ -5,10 +5,16 @@ import { defineConfig } from "vite";
 const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
-  input: {
-    main: resolve(root, "index.html"),
-    settings: resolve(root, "settings.html"),
-    variants: resolve(root, "variants.html"),
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(root, "index.html"),
+        settings: resolve(root, "settings.html"),
+        variants: resolve(root, "variants.html"),
+        shadows: resolve(root, "shadows.html"),
+        library: resolve(root, "library.html"),
+      },
+    },
   },
   server: {
     cors: {

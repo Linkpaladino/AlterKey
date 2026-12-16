@@ -9,7 +9,8 @@ import {
 import { registerMirrorMenu } from "../mirror/mirror.menu";
 import { registerVariantsClipboardMenus } from "../variants/variants.clipboard.menu";
 import { registerVariantsMenu } from "../variants/variants.menu";
-import { getSettings } from "./settings.repository";
+import { getSettings, readSettings } from "./settings.repository";
+import { createLatestTask } from "../../shared/latest-task.js";
 
 async function removeContextMenu(menuId) {
   try {
@@ -45,29 +46,31 @@ async function syncClipboardMenus(settings, role) {
   await removeContextMenu(PASTE_VARIANTS_MENU_ID);
 }
 
-async function syncFeatureMenus(role) {
-  const settings = await getSettings();
-
-  await syncMirrorMenu(settings);
-  await syncVariantsMenu(settings);
-  await syncClipboardMenus(settings, role);
-}
-
 export async function registerSettingsController() {
   let currentRole = await OBR.player.getRole();
-
-  await syncFeatureMenus(currentRole);
-
-  OBR.room.onMetadataChange(async () => {
-    await syncFeatureMenus(currentRole);
+  let settings = await getSettings();
+  const applied = new Map();
+  async function syncOne(name, key, action) {
+    if (applied.get(name) === key) return;
+    await action();
+    applied.set(name, key);
+  }
+  const queue = createLatestTask(async ({ settings, role }) => {
+    const language = settings.language;
+    await syncOne("mirror", JSON.stringify([settings.mirrorEnabled, settings.mirrorEnabled && language]), () => syncMirrorMenu(settings));
+    await syncOne("variants", JSON.stringify([settings.variantsEnabled, settings.variantsEnabled && language]), () => syncVariantsMenu(settings));
+    const clipboard = settings.variantsEnabled && settings.clipboardEnabled && role === "GM";
+    await syncOne("clipboard", JSON.stringify([clipboard, clipboard && language]), () => syncClipboardMenus(settings, role));
+  }, error => console.warn("[AlterKey] Menu refresh", error));
+  const refresh = () => queue.submit({ settings, role: currentRole });
+  OBR.room.onMetadataChange(metadata => {
+    settings = readSettings(metadata);
+    void refresh();
   });
-
-  OBR.player.onChange(async (player) => {
-    if (player.role === currentRole) {
-      return;
-    }
-
+  OBR.player.onChange(player => {
+    if (player.role === currentRole) return;
     currentRole = player.role;
-    await syncFeatureMenus(currentRole);
+    void refresh();
   });
+  await refresh();
 }

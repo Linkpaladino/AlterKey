@@ -1,0 +1,16 @@
+.favorites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr)); gap: 8px; align-items: start; }
+.favorite { min-width: 0; border: 1px solid var(--ak-text-disabled); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 5px; background: var(--ak-surface); }
+.thumbnail { height: 106px; display: grid; place-items: center; border-radius: 5px; overflow: hidden; background: var(--ak-background, transparent); }
+.thumbnail img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.image-placeholder { color: var(--ak-text-secondary); font-size: 20px; }
+.favorite-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.details, .category { color: var(--ak-text-secondary); font-size: 11px; }
+.category { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-actions { display: grid; gap: 6px; }
+.insert-button { width: 100%; min-height: 32px; }
+.secondary-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.secondary-actions .icon-button { display: grid; place-items: center; min-width: 0; min-height: 30px; padding: 4px; }
+.icon-button svg { display: block; width: 16px; height: 16px; }
+button.danger { background: #b83c48; color: #fff; border-color: #b83c48; }
+button.danger:hover:not(:disabled) { background: #a32e3a; border-color: #a32e3a; }
+.empty { grid-column: 1 / -1; }

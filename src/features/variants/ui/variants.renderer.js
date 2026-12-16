@@ -1,5 +1,12 @@
 import { BASE_VARIANT_INDEX } from "../../../config/constants";
 
+// Image URLs may originate from imported backups or shared scene metadata.
+function escapeAttribute(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[character]);
+}
+
 function renderManagementControls(index, activeIndex, canManage, t) {
   if (!canManage || index === BASE_VARIANT_INDEX || index === activeIndex) {
     return "";
@@ -22,6 +29,10 @@ export function renderLoading(app, t) {
       <div class="loading">${t("variants.loading")}</div>
     </div>
   `;
+}
+
+export function renderError(app, t) {
+  app.innerHTML = `<div class="variants"><div class="loading">${t("variants.loadError")}</div></div>`;
 }
 
 export function renderEmpty(app, t) {
@@ -55,8 +66,9 @@ export function renderVariantsGrid(
           title="${t("variants.shortcut", { shortcut })}"
         >
           <img
-            src="${variant.image.url}"
+            src="${escapeAttribute(variant.image.url)}"
             alt="${t("variants.variantAlt", { number: shortcut })}"
+            decoding="async"
             draggable="false"
           >
           ${renderManagementControls(index, activeIndex, canManage, t)}

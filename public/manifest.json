@@ -1,16 +1,16 @@
 {
   "name": "AlterKey",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "manifest_version": 1,
-  "description": "Token shortcuts, variants, and quick actions.",
+  "description": "Token mirroring, variants, dynamic shadows, and a reusable token library.",
   "author": "Linkpaladino",
   "icon": "/icons/alterkey-icon.png",
   "action": {
     "title": "AlterKey",
     "icon": "/icons/alterkey.svg",
     "popover": "/settings.html",
-    "width": 330,
-    "height": 405
+    "width": 360,
+    "height": 540
   },
   "background_url": "/"
 }

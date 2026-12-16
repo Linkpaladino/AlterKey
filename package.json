@@ -1,7 +1,7 @@
 {
   "name": "alterkey",
-  "version": "1.1.0",
-  "description": "Keyboard shortcuts and streamlined token variants for Owlbear Rodeo.",
+  "version": "1.2.0",
+  "description": "Token mirroring, variants, dynamic shadows, and a reusable token library for Owlbear Rodeo.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -13,13 +13,14 @@
     "shortcuts"
   ],
   "engines": {
-    "node": ">=20.19.0"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "dev": "vite",
     "verify": "node scripts/verify-project.mjs",
-    "build": "npm run verify && vite build",
-    "preview": "vite preview"
+    "build": "npm run verify && vite build && node scripts/verify-project.mjs --dist",
+    "preview": "vite preview",
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "@owlbear-rodeo/sdk": "^3.1.0"

@@ -5,7 +5,7 @@ Use this checklist before tagging or publishing a release.
 ## Setup
 
 - [ ] `npm install` completes successfully.
-- [ ] `npm run verify` passes.
+- [ ] `npm test` passes (all Node regression checks; native IndexedDB is separate).
 - [ ] `npm run dev` starts without errors.
 - [ ] Owlbear Rodeo loads `http://localhost:5173/manifest.json`.
 
@@ -22,7 +22,7 @@ Use this checklist before tagging or publishing a release.
 
 ## Variants
 
-- [ ] A new token automatically becomes slot `2` when Variants is opened.
+- [ ] A new token appears as slot `2` when Variants is opened, without writing metadata just to display the menu.
 - [ ] Slot `2` is marked active for a newly initialized token.
 - [ ] Slot `2` cannot be removed while it is the base variant.
 - [ ] Slot `2` cannot be reordered when base variant reordering is disabled.
@@ -130,14 +130,55 @@ Use this checklist before tagging or publishing a release.
 - [ ] Opening a scene after loading restores tool/menu behavior.
 - [ ] Private/incognito browsing works.
 
+## Dynamic Shadows
+
+- [ ] GM can toggle shadows on both visible and hidden character tokens.
+- [ ] Hidden character shadows are visible only to the GM; reveal/hide updates both clients.
+- [ ] Player cannot access shadow management controls.
+- [ ] Global direction, length, opacity, softness, offset and contact controls behave correctly.
+- [ ] Individual settings override scene settings; disabling/re-enabling preserves individual settings.
+- [ ] Preview changes are local until saved; cancel, close and switch panels discard unsaved changes.
+- [ ] Saving global settings updates eligible tokens; individual settings stay independent.
+- [ ] Move, rotate, scale, mirror and switch variants with shadows enabled.
+- [ ] Switch among eight variants rapidly; shadow follows the last selected variant and browser remains responsive.
+- [ ] Delete, hide, duplicate tokens and switch scenes; no orphan or duplicate shadows appear.
+- [ ] Disable/re-enable Dynamic Shadows; no lost settings or unintended effects.
+- [ ] Compare 10, 25 and 50 tokens with shadows on and off; record FPS, GPU and memory if available.
+
+## Token Library
+
+- [ ] GM saves and inserts a favorite; each insertion receives an independent token ID.
+- [ ] Favorite preserves variants, per-variant scale, mirror, shadow settings and compatible direct attachments.
+- [ ] Test attached static images, animated GIF/WebM, shapes, labels and Colored Rings if installed.
+- [ ] Move both copies and verify each attachment follows only its own parent.
+- [ ] Rename, categorize, search (including accents), duplicate, replace from selection and delete with confirmation.
+- [ ] Reload the page; favorites persist in the same browser and origin.
+- [ ] Export individual/full JSON and import with skip, replace and keep duplicate policies.
+- [ ] Cancel import and reject malformed JSON; existing favorites remain unchanged.
+- [ ] Try an older valid backup; check URLs and assets are still accessible (backup is not an image archive).
+- [ ] PLAYER cannot access the library; disabling/re-enabling the feature preserves records.
+- [ ] Native IndexedDB: while Vite runs, open `http://localhost:5173/scripts/verify-library-storage.html` in a browser. Expect the success message. This uses test-specific owner IDs, not existing favorites.
+
+## Panel lifecycle and responsiveness
+
+- [ ] Open and close Settings, global Shadows and Favorites repeatedly; no stale panels or layout jumps.
+- [ ] Global Shadows and Favorites are mutually exclusive and close with the parent action.
+- [ ] Individual shadow editor remains independent of parent action closure.
+- [ ] Search and scroll a large library; input remains responsive.
+- [ ] Compare opening context menus on tokens with no extras, eight variants, shadows only, and both features.
+- [ ] Repeat switching scenes, role changes and panel toggles in a prolonged session; monitor memory and GPU.
+- [ ] Repeat on a second client and, if possible, a less powerful computer.
+
 ## Production
 
 - [ ] `npm run build` completes successfully.
 - [ ] `dist/index.html` exists.
 - [ ] `dist/settings.html` exists.
 - [ ] `dist/variants.html` exists.
+- [ ] `dist/shadows.html` and `dist/library.html` exist.
 - [ ] `dist/manifest.json` exists.
 - [ ] `dist/icons/alterkey.svg` exists.
 - [ ] `dist/icons/alterkey-icon.png` exists.
+- [ ] `dist/icons/library.svg`, `dist/icons/shadow-preview.svg`, and `dist/icons/shadow-settings.svg` exist.
 - [ ] The hosted manifest can be installed in Owlbear Rodeo.
 - [ ] The hosted extension is tested on desktop and at least one mobile device.
